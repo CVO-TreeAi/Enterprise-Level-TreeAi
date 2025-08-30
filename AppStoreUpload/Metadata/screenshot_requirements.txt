@@ -1,0 +1,41 @@
+# Screenshot Requirements for App Store
+
+## Required Device Screenshots
+For each device type, capture screenshots of key app features:
+
+### iPhone Screenshots
+- iPhone 6.5" Display (1242 x 2688 pixels)
+- iPhone 5.5" Display (1242 x 2208 pixels)
+
+### iPad Screenshots
+- iPad Pro 12.9" Display (2732 x 2048 pixels)
+- iPad Pro 11" Display (2388 x 1668 pixels)
+
+## Recommended Screenshots to Capture
+
+1. **Home Screen/Dashboard** - Show the main app interface with business overview
+2. **Time Tracking** - Display the task category tiles interface for time tracking
+3. **Project Management** - Show project details or site planning interface
+4. **Customer Management** - Display customer profile or customer dashboard
+5. **Proposal Creation** - Show the proposal wizard or proposal details
+6. **Field Dashboard** - Show the field intelligence dashboard
+7. **Equipment Management** - Show equipment tracking interface
+8. **Reports/Analytics** - Display any reporting or business analytics screens
+
+## Screenshot Guidelines
+
+- Make sure screenshots are clear and demonstrate the app's value
+- Use high-quality device frames (Xcode provides these)
+- Consider adding text callouts to highlight key features
+- Show realistic data, not empty screens
+- Ensure the dark theme and green buttons are prominently featured
+- Screenshots should tell a story about how the app helps users
+
+## Creating Screenshots
+
+Options for generating screenshots:
+1. Use the iOS Simulator and take screenshots manually (Command + S)
+2. Use Xcode's UI testing to automate screenshot capture
+3. Use third-party tools like Fastlane's snapshot feature
+
+Place all screenshots in the AppStoreUpload/Screenshots folder, organized by device size. 

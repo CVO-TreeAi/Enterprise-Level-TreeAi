@@ -1,0 +1,19 @@
+Privacy Policy URL Options:
+
+1. Create a free hosted privacy policy using one of these services:
+   - PrivacyPolicies.com (free tier)
+   - Termly.io (free tier)
+   - GetTerms.io (free option)
+   - iubenda.com (free tier)
+
+2. Host using Google Docs:
+   - Create a Google Doc with the privacy policy
+   - Make it publicly accessible
+   - Use the sharing link for App Store submission
+
+3. Other free hosting options:
+   - GitHub Pages
+   - WordPress.com free site
+   - Medium article
+
+Note: For App Store submission, you'll need to enter the URL to your hosted privacy policy, not upload the policy itself. 

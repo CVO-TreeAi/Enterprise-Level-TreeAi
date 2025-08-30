@@ -1,0 +1,18 @@
+# TreeAi: Tree Service Business Management
+
+**Transform your tree care business with the ultimate management solution designed specifically for arborists and tree service professionals.**
+
+TreeAi streamlines every aspect of your tree service operations in one powerful app:
+
+• **Smart Time Tracking** - Track project time with intuitive tap-to-start tiles organized by task categories
+• **Customer Management** - Store customer details, service history, and tree inventories
+• **Project Planning** - Create detailed site plans with mapping tools and tree placement
+• **Crew Management** - Monitor employee schedules, clock-in/out, and field status
+• **Equipment Tracking** - Maintain equipment records and organize job loadouts
+• **Proposal Creation** - Generate professional proposals with customizable service line items
+• **Field Intelligence** - Access emergency contacts, weather alerts, and crew status while on site
+• **Business Analytics** - Gain insights into project profitability and team productivity
+
+Designed with the specific needs of tree service professionals in mind, TreeAi helps you save time on administration so you can focus on growing your business. The dark-themed interface is easy to read outdoors, and the green action buttons make navigation intuitive even in bright sunlight.
+
+Download TreeAi today and experience the difference professional business management makes for your tree service company. 

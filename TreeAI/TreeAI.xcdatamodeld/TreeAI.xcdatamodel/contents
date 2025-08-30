@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23788.4" systemVersion="25A5279m" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Employee" representedClassName="Employee" syncable="YES">
+        <attribute name="address" attributeType="String" optional="YES"/>
+        <attribute name="baseDraw" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="certificationsData" optional="YES" attributeType="Binary"/>
+        <attribute name="city" attributeType="String" optional="YES"/>
+        <attribute name="clockInOutPermission" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="commissionRate" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="crewAssignmentsData" optional="YES" attributeType="Binary"/>
+        <attribute name="dateOfHire" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="defaultShiftEnd" optional="YES" attributeType="String"/>
+        <attribute name="defaultShiftStart" optional="YES" attributeType="String"/>
+        <attribute name="dualRole" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="email" attributeType="String"/>
+        <attribute name="emergencyContactName" attributeType="String"/>
+        <attribute name="emergencyContactPhone" attributeType="String"/>
+        <attribute name="emergencyContactRelationship" attributeType="String" optional="YES"/>
+        <attribute name="fullName" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="isActive" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="modulePermissionsData" optional="YES" attributeType="Binary"/>
+        <attribute name="overtimeEligible" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="payRate" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="paySchedule" attributeType="String" optional="YES"/>
+        <attribute name="payType" attributeType="String"/>
+        <attribute name="phoneNumber" attributeType="String"/>
+        <attribute name="position" attributeType="String"/>
+        <attribute name="secondaryPosition" optional="YES" attributeType="String"/>
+        <attribute name="specialSkills" attributeType="String" optional="YES"/>
+        <attribute name="state" attributeType="String" optional="YES"/>
+        <attribute name="terminatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="zipCode" attributeType="String" optional="YES"/>
+        <relationship name="clockEntries" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ClockEntry" inverseName="employee" inverseEntity="ClockEntry"/>
+        <relationship name="timeEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TimeEntry" inverseName="employee" inverseEntity="TimeEntry"/>
+        <relationship name="projects" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Project" inverseName="assignedEmployee" inverseEntity="Project"/>
+    </entity>
+    <entity name="Customer" representedClassName="Customer" syncable="YES">
+        <!-- Core Identification -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="customerNumber" attributeType="String" optional="YES"/>
+        <attribute name="displayName" attributeType="String" optional="YES"/>
+
+        <attribute name="companyName" optional="YES" attributeType="String"/>
+        <attribute name="isCompany" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" optional="YES"/>
+        
+        <!-- Contact Information -->
+
+        <attribute name="firstName" optional="YES" attributeType="String"/>
+        <attribute name="middleName" optional="YES" attributeType="String"/>
+        <attribute name="lastName" optional="YES" attributeType="String"/>
+
+        <attribute name="primaryPhone" optional="YES" attributeType="String"/>
+        <attribute name="alternatePhone" optional="YES" attributeType="String"/>
+        <attribute name="mobile" optional="YES" attributeType="String"/>
+
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="website" optional="YES" attributeType="String"/>
+        
+        <!-- Billing Address -->
+        <attribute name="billingAddressLine1" optional="YES" attributeType="String"/>
+        <attribute name="billingAddressLine2" optional="YES" attributeType="String"/>
+        <attribute name="billingCity" optional="YES" attributeType="String"/>
+        <attribute name="billingState" optional="YES" attributeType="String"/>
+        <attribute name="billingZipCode" optional="YES" attributeType="String"/>
+        <attribute name="billingCountry" optional="YES" attributeType="String"/>
+        
+        <!-- Shipping Address -->
+        <attribute name="shippingAddressLine1" optional="YES" attributeType="String"/>
+        <attribute name="shippingAddressLine2" optional="YES" attributeType="String"/>
+        <attribute name="shippingCity" optional="YES" attributeType="String"/>
+        <attribute name="shippingState" optional="YES" attributeType="String"/>
+        <attribute name="shippingZipCode" optional="YES" attributeType="String"/>
+        <attribute name="shippingCountry" optional="YES" attributeType="String"/>
+        <attribute name="shipToSameAsBilling" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        
+        <!-- Financial Information -->
+        <attribute name="customerType" optional="YES" attributeType="String"/>
+        <attribute name="paymentTerms" optional="YES" attributeType="String"/>
+
+
+        <attribute name="taxable" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES" optional="YES"/>
+        <attribute name="taxItemId" optional="YES" attributeType="String"/>
+
+        
+        <!-- Account Receivable -->
+        <attribute name="accountBalance" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="openBalance" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="openBalanceDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="totalBalance" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        
+        <!-- Business Information -->
+        <attribute name="businessType" optional="YES" attributeType="String"/>
+        <attribute name="preferredServiceDay" optional="YES" attributeType="String"/>
+        <attribute name="serviceArea" optional="YES" attributeType="String"/>
+        <attribute name="propertyType" optional="YES" attributeType="String"/>
+        <attribute name="emergencyContact" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" optional="YES"/>
+        
+        <!-- Status and Settings -->
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES" optional="YES"/>
+        <attribute name="isBlocked" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" optional="YES"/>
+        <attribute name="blockReason" optional="YES" attributeType="String"/>
+        <attribute name="jobStatus" optional="YES" attributeType="String"/>
+        <attribute name="priceLevel" optional="YES" attributeType="String"/>
+        
+        <!-- Notes and Additional Info -->
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="customerMessage" optional="YES" attributeType="String"/>
+        <attribute name="customFieldsData" optional="YES" attributeType="Binary"/>
+        
+        <!-- Tracking and Analytics -->
+        <attribute name="leadSource" optional="YES" attributeType="String"/>
+        <attribute name="salesRepId" optional="YES" attributeType="String"/>
+        <attribute name="lastContactDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="lastServiceDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="totalLifetimeValue" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES" optional="YES"/>
+        <attribute name="averageJobValue" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES" optional="YES"/>
+        <attribute name="jobCount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES" optional="YES"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="lastModifiedBy" optional="YES" attributeType="String"/>
+        
+        <!-- Relationships -->
+        <relationship name="projects" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Project" inverseName="customer" inverseEntity="Project"/>
+        <relationship name="leads" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Lead" inverseName="customer" inverseEntity="Lead"/>
+        <relationship name="trees" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Tree" inverseName="customer" inverseEntity="Tree"/>
+        <relationship name="proposals" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Proposal" inverseName="customer" inverseEntity="Proposal"/>
+    </entity>
+    <entity name="Equipment" representedClassName="Equipment" syncable="YES">
+        <!-- Core Attributes -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="category" attributeType="String"/>
+        <attribute name="serialNumber" optional="YES" attributeType="String"/>
+        <attribute name="makeModel" attributeType="String"/>
+        <attribute name="purchaseDate" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="status" attributeType="String" defaultValueString="Available"/>
+        
+        <!-- Financial Attributes -->
+        <attribute name="purchasePrice" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="currentValue" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="hourlyOperatingCost" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="hourlyBillingRate" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="expectedLifeHours" attributeType="Double" defaultValueString="2000.0" usesScalarValueType="YES"/>
+        <attribute name="residualValue" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        
+        <!-- Maintenance Attributes -->
+        <attribute name="lastMaintenanceDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="nextMaintenanceHours" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="maintenanceCostPerYear" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="maintenanceIntervalHours" attributeType="Integer 16" defaultValueString="100" usesScalarValueType="YES"/>
+        
+        <!-- Operational Attributes -->
+        <attribute name="assignedTo" optional="YES" attributeType="String"/>
+        <attribute name="usageHours" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="repairHistory" optional="YES" attributeType="String"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="retiredAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="timeEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TimeEntry" inverseName="equipment" inverseEntity="TimeEntry"/>
+    </entity>
+    <entity name="Lead" representedClassName="Lead" syncable="YES">
+        <attribute name="accessNotes" optional="YES" attributeType="String"/>
+        <attribute name="activitiesData" optional="YES" attributeType="Binary"/>
+        <attribute name="availabilityWindows" optional="YES" attributeType="String"/>
+        <attribute name="bestTimeToReach" optional="YES" attributeType="String"/>
+        <attribute name="campaignCode" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="desiredStartDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="estimatedBudget" optional="YES" attributeType="String"/>
+        <attribute name="followUpReminder" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fullName" attributeType="String"/>
+        <attribute name="hazardFlagsData" optional="YES" attributeType="Binary"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="isActive" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="isEmergency" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="leadSource" attributeType="String"/>
+        <attribute name="lotSize" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="otherLeadSourceDescription" optional="YES" attributeType="String"/>
+        <attribute name="otherServiceDescription" optional="YES" attributeType="String"/>
+        <attribute name="phoneNumber" attributeType="String"/>
+        <attribute name="preferredContactMethod" attributeType="String"/>
+        <attribute name="primaryService" attributeType="String"/>
+        <attribute name="priority" attributeType="String"/>
+        <attribute name="propertyAddress" attributeType="String"/>
+        <attribute name="propertyCity" attributeType="String"/>
+        <attribute name="propertyState" attributeType="String"/>
+        <attribute name="propertyType" attributeType="String"/>
+        <attribute name="propertyZip" attributeType="String"/>
+        <attribute name="salesRepId" optional="YES" attributeType="String"/>
+        <attribute name="secondaryServicesData" optional="YES" attributeType="Binary"/>
+        <attribute name="status" attributeType="String"/>
+        <attribute name="treeScoreEnabled" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <relationship name="customer" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Customer" inverseName="leads" inverseEntity="Customer"/>
+
+    </entity>
+    <entity name="Loadout" representedClassName="Loadout" syncable="YES">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="loadoutDescription" optional="YES" attributeType="String"/>
+        <attribute name="loadoutType" attributeType="String"/>
+        <attribute name="primaryCategory" optional="YES" attributeType="String"/>
+        <attribute name="minimumCrewSize" attributeType="Integer 16" defaultValueString="2" usesScalarValueType="YES"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="canScaleUp" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="performanceRating" attributeType="Double" defaultValueString="5.0" usesScalarValueType="YES"/>
+        
+        <!-- Cost structure -->
+        <attribute name="personnelCostPerHour" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="equipmentCostPerHour" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="equipmentBillingRatePerHour" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="recommendedBillingRate" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        
+        <!-- Data storage for complex relationships -->
+        <attribute name="personnelData" optional="YES" attributeType="Binary"/>
+        <attribute name="equipmentData" optional="YES" attributeType="Binary"/>
+        <attribute name="pricingData" optional="YES" attributeType="Binary"/>
+        <attribute name="performanceData" optional="YES" attributeType="Binary"/>
+        <attribute name="seasonAvailabilityData" optional="YES" attributeType="Binary"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="projects" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Project" inverseName="loadout" inverseEntity="Project"/>
+        <relationship name="proposals" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Proposal" inverseName="loadout" inverseEntity="Proposal"/>
+    </entity>
+    <entity name="ServiceLineItem" representedClassName="ServiceLineItem" syncable="YES">
+        <!-- Core Properties -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="name" attributeType="String" defaultValueString="New Service"/>
+        <attribute name="serviceType" attributeType="String" defaultValueString="Custom Service"/>
+        <attribute name="itemDescription" optional="YES" attributeType="String"/>
+        <attribute name="quantity" attributeType="Double" defaultValueString="1.0" usesScalarValueType="YES"/>
+        <attribute name="unit" attributeType="String" defaultValueString="units"/>
+        <attribute name="unitPrice" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="totalPrice" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="sortOrder" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        
+        <!-- Service-Specific Data (JSON) -->
+        <attribute name="serviceDataJSON" optional="YES" attributeType="Binary"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="proposal" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Proposal" inverseName="lineItems" inverseEntity="Proposal"/>
+        <relationship name="projects" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Project" inverseName="serviceLineItems" inverseEntity="Project"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ProjectTask" inverseName="serviceLineItem" inverseEntity="ProjectTask"/>
+    </entity>
+    <entity name="Project" representedClassName="Project" syncable="YES">
+        <attribute name="baselineCost" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="baselineEquipmentCost" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="baselinePersonnelCost" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="baselineTransportCost" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="bidAmount" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="clientEmail" optional="YES" attributeType="String"/>
+        <attribute name="clientName" optional="YES" attributeType="String"/>
+        <attribute name="clientPhone" optional="YES" attributeType="String"/>
+        <attribute name="completedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="contractAmount" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="destinationAddress" optional="YES" attributeType="String"/>
+        <attribute name="estimatedDistance" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="estimatedDuration" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="estimatedRevenue" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="estimatedTravelTime" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="isActive" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="isCompleted" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="leadId" optional="YES" attributeType="String"/>
+        <attribute name="loadoutId" optional="YES" attributeType="String"/>
+        <attribute name="locationAddress" optional="YES" attributeType="String"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="originAddress" optional="YES" attributeType="String"/>
+        <attribute name="projectDescription" optional="YES" attributeType="String"/>
+        <attribute name="projectNumber" attributeType="String"/>
+        <attribute name="projectPhase" attributeType="String" defaultValueString="Setup"/>
+        <attribute name="sitePlanData" optional="YES" attributeType="Binary"/>
+        <attribute name="startedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="targetProfitMargin" attributeType="Double" defaultValueString="0.3" usesScalarValueType="YES"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="totalAcres" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="totalHours" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="dbhPackage" optional="YES" attributeType="String" defaultValueString="4"/>
+        <relationship name="customer" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Customer" inverseName="projects" inverseEntity="Customer"/>
+        <relationship name="loadout" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Loadout" inverseName="projects" inverseEntity="Loadout"/>
+        <relationship name="serviceLineItems" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ServiceLineItem" inverseName="projects" inverseEntity="ServiceLineItem"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ProjectTask" inverseName="project" inverseEntity="ProjectTask"/>
+        <relationship name="timeEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TimeEntry" inverseName="project" inverseEntity="TimeEntry"/>
+        <relationship name="proposal" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Proposal" inverseName="project" inverseEntity="Proposal"/>
+        <relationship name="assignedEmployee" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Employee" inverseName="projects" inverseEntity="Employee"/>
+
+    </entity>
+    <entity name="ProjectTask" representedClassName="ProjectTask" syncable="YES">
+        <attribute name="category" attributeType="String"/>
+        <attribute name="name" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="sortOrder" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <attribute name="dbhPackage" attributeType="Double" usesScalarValueType="YES" defaultValueString="0.0"/>
+        <attribute name="acres" attributeType="Double" usesScalarValueType="YES" defaultValueString="0.0"/>
+        <attribute name="isProduction" attributeType="Boolean" usesScalarValueType="YES" defaultValueString="NO"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="estimatedHours" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="taskDescription" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Project" inverseName="tasks" inverseEntity="Project"/>
+        <relationship name="timeEntries" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TimeEntry" inverseName="task" inverseEntity="TimeEntry"/>
+        <relationship name="serviceLineItem" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ServiceLineItem" inverseName="tasks" inverseEntity="ServiceLineItem"/>
+    </entity>
+    <entity name="ClockEntry" representedClassName="ClockEntry" syncable="YES">
+        <attribute name="clockInTime" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="clockOutTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <relationship name="employee" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Employee" inverseName="clockEntries" inverseEntity="Employee"/>
+    </entity>
+    <entity name="TimeEntry" representedClassName="TimeEntry" syncable="YES">
+        <attribute name="endTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="startTime" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="taskId" optional="YES" attributeType="String"/>
+        
+        <!-- GPS Location Fields -->
+        <attribute name="startLatitude" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="startLongitude" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="startLocationAccuracy" attributeType="Double" defaultValueString="-1.0" usesScalarValueType="YES"/>
+        <attribute name="endLatitude" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="endLongitude" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="endLocationAccuracy" attributeType="Double" defaultValueString="-1.0" usesScalarValueType="YES"/>
+        
+        <attribute name="acresCleared" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="conditionsNotes" optional="YES" attributeType="String"/>
+        
+        <attribute name="duration" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="pauseDuration" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="isPaused" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="pauseStart" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="dbhPackage" optional="YES" attributeType="String"/>
+        
+        <relationship name="employee" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Employee" inverseName="timeEntries" inverseEntity="Employee"/>
+        <relationship name="equipment" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Equipment" inverseName="timeEntries" inverseEntity="Equipment"/>
+        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Project" inverseName="timeEntries" inverseEntity="Project"/>
+        <relationship name="task" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ProjectTask" inverseName="timeEntries" inverseEntity="ProjectTask"/>
+    </entity>
+    <entity name="Tree" representedClassName="Tree" syncable="YES">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="species" attributeType="String"/>
+        <attribute name="height" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="diameter" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="healthStatus" attributeType="String" defaultValueString="Healthy"/>
+        <attribute name="locationNotes" optional="YES" attributeType="String"/>
+        <attribute name="lastServiceDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO" optional="YES"/>
+        <relationship name="customer" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Customer" inverseName="trees" inverseEntity="Customer"/>
+    </entity>
+    <entity name="Company" representedClassName="Company" syncable="YES">
+        <!-- Core company info -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="businessNumber" optional="YES" attributeType="String"/>
+        <attribute name="industry" optional="YES" attributeType="String"/>
+        
+        <!-- Contact information -->
+        <attribute name="primaryEmail" optional="YES" attributeType="String"/>
+        <attribute name="primaryPhone" optional="YES" attributeType="String"/>
+        <attribute name="website" optional="YES" attributeType="String"/>
+        
+        <!-- Address -->
+        <attribute name="addressLine1" optional="YES" attributeType="String"/>
+        <attribute name="addressLine2" optional="YES" attributeType="String"/>
+        <attribute name="city" optional="YES" attributeType="String"/>
+        <attribute name="state" optional="YES" attributeType="String"/>
+        <attribute name="zipCode" optional="YES" attributeType="String"/>
+        <attribute name="country" optional="YES" attributeType="String"/>
+        
+        <!-- Settings -->
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="settings" optional="YES" attributeType="Binary"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="users" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="User" inverseName="company" inverseEntity="User"/>
+    </entity>
+    <entity name="User" representedClassName="User" syncable="YES">
+        <!-- Core user info -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="email" attributeType="String"/>
+        <attribute name="fullName" attributeType="String"/>
+        <attribute name="phoneNumber" optional="YES" attributeType="String"/>
+        <attribute name="profileImageData" optional="YES" attributeType="Binary"/>
+        
+        <!-- Company & Role -->
+        <attribute name="companyId" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="role" attributeType="String"/>
+        <attribute name="departmentId" optional="YES" attributeType="String"/>
+        
+        <!-- Status -->
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="lastLoginAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="company" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Company" inverseName="users" inverseEntity="Company"/>
+    </entity>
+    <entity name="UserProfile" representedClassName="UserProfile" syncable="YES">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="firstName" attributeType="String"/>
+        <attribute name="lastName" attributeType="String"/>
+        <attribute name="email" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="companyName" optional="YES" attributeType="String"/>
+        <attribute name="address" optional="YES" attributeType="String"/>
+        <attribute name="city" optional="YES" attributeType="String"/>
+        <attribute name="state" optional="YES" attributeType="String"/>
+        <attribute name="zipCode" optional="YES" attributeType="String"/>
+        <attribute name="avatarData" optional="YES" attributeType="Binary"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="businessSettings" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="BusinessSettings" inverseName="userProfile" inverseEntity="BusinessSettings"/>
+    </entity>
+    <entity name="BusinessSettings" representedClassName="BusinessSettings" syncable="YES">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="billingTypeRaw" attributeType="String" defaultValueString="hourly"/>
+        <attribute name="markupPercentage" attributeType="Double" defaultValueString="300.0" usesScalarValueType="YES"/>
+        <attribute name="taxRate" attributeType="Double" defaultValueString="8.5" usesScalarValueType="YES"/>
+        <attribute name="currency" attributeType="String" defaultValueString="USD"/>
+        <attribute name="invoicePrefix" optional="YES" attributeType="String"/>
+        <attribute name="paymentTerms" optional="YES" attributeType="String"/>
+        <attribute name="companyLogo" optional="YES" attributeType="Binary"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="userProfile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="UserProfile" inverseName="businessSettings" inverseEntity="UserProfile"/>
+    </entity>
+    <entity name="Proposal" representedClassName="Proposal" syncable="YES">
+        <!-- Core Identification -->
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="proposalNumber" attributeType="String"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="proposalDescription" optional="YES" attributeType="String"/>
+        
+        <!-- Service Details -->
+        <attribute name="serviceType" attributeType="String" defaultValueString="Forestry Mulching"/>
+        <attribute name="projectSizeAcres" attributeType="Double" defaultValueString="1.0" usesScalarValueType="YES"/>
+        <attribute name="dbhPackageInches" attributeType="Integer 16" defaultValueString="6" usesScalarValueType="YES"/>
+        <attribute name="estimatedTravelTimeHours" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        
+        <!-- Location -->
+        <attribute name="projectAddress" optional="YES" attributeType="String"/>
+        <attribute name="projectCity" optional="YES" attributeType="String"/>
+        <attribute name="projectState" optional="YES" attributeType="String"/>
+        <attribute name="projectZipCode" optional="YES" attributeType="String"/>
+        <attribute name="siteDescription" optional="YES" attributeType="String"/>
+        
+        <!-- Pricing Components -->
+        <attribute name="dbhPackageBasePrice" attributeType="Double" defaultValueString="2500.0" usesScalarValueType="YES"/>
+        <attribute name="travelCostPerHour" attributeType="Double" defaultValueString="340.0" usesScalarValueType="YES"/>
+        <attribute name="proposalSubtotal" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="proposalTotal" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="markupPercentage" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        
+        <!-- Status and Tracking -->
+        <attribute name="status" attributeType="String" defaultValueString="Draft"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="expirationDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        
+        <!-- Timestamps -->
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="sentAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="acceptedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        
+        <!-- Relationships -->
+        <relationship name="customer" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Customer" inverseName="proposals" inverseEntity="Customer"/>
+        <relationship name="loadout" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Loadout" inverseName="proposals" inverseEntity="Loadout"/>
+        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Project" inverseName="proposal" inverseEntity="Project"/>
+        <relationship name="lineItems" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ServiceLineItem" inverseName="proposal" inverseEntity="ServiceLineItem"/>
+    </entity>
+    
+</model>

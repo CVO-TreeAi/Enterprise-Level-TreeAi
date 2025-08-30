@@ -1,0 +1,29 @@
+# TreeAi App Information
+
+## Basic App Information
+- App Name: TreeAi
+- Subtitle: Tree Service Management
+- Category: Primary: Business, Secondary: Productivity
+
+## App Price & Availability
+- Price: Free (with in-app purchases)
+- Availability: All territories
+
+## Age Rating
+- 4+ (No objectionable content)
+
+## Contact Information
+- Support URL: [Your support website URL]
+- Marketing URL: [Your marketing website URL]
+- Copyright: © [Year] [Your Company Name]
+
+## App Review Information
+- Contact: [Your Name]
+- Email: [Your Email]
+- Phone: [Your Phone Number]
+- Notes for Review: "TreeAi is a business management app for tree service companies. The app allows users to track time, manage customers, plan projects, and monitor equipment and crews."
+
+## Version Information
+- Version: 1.0
+- Build: 1
+- What's New in This Version: "Initial release of TreeAi, the complete business management solution for tree service professionals." 
